@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nusti Palapal — Brand Identity</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Space+Mono:wght@400;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blaze:   #FF3D00;
+    --ember:   #FF6B35;
+    --sun:     #FFB300;
+    --cinder:  #1C0A00;
+    --smoke:   #3D2010;
+    --ash:     #8C5C3E;
+    --cream:   #FFF3E0;
+    --white:   #FFFAF5;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--cinder);
+    color: var(--cream);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 80px 8vw;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, #FF3D0030 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: 'नुस्ती\Aपळापळ';
+    white-space: pre;
+    position: absolute;
+    right: 4vw; top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(80px, 12vw, 200px);
+    font-weight: 800;
+    line-height: 0.9;
+    color: transparent;
+    -webkit-text-stroke: 1px #FF3D0022;
+    pointer-events: none;
+    letter-spacing: -4px;
+  }
+
+  .hero-badge {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--sun);
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .hero-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(52px, 9vw, 130px);
+    line-height: 0.92;
+    letter-spacing: -3px;
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.4s forwards;
+  }
+
+  .hero-logo span.nusti {
+    display: block;
+    color: var(--white);
+  }
+
+  .hero-logo span.palapal {
+    display: block;
+    color: var(--blaze);
+    position: relative;
+  }
+
+  .hero-logo span.palapal::after {
+    content: '';
+    display: block;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(90deg, var(--blaze), var(--sun));
+    margin-top: 8px;
+    border-radius: 2px;
+  }
+
+  .tagline {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: clamp(16px, 2vw, 22px);
+    font-weight: 300;
+    color: var(--ash);
+    max-width: 460px;
+    line-height: 1.6;
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.6s forwards;
+  }
+
+  .tagline em {
+    font-style: normal;
+    color: var(--sun);
+    font-weight: 500;
+  }
+
+  .hero-pill {
+    display: inline-block;
+    background: var(--blaze);
+    color: var(--white);
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 12px 28px;
+    border-radius: 100px;
+    text-transform: uppercase;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.8s forwards;
+  }
+
+  .hero-city {
+    position: absolute;
+    bottom: 40px; right: 8vw;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #3D2010;
+    text-transform: uppercase;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+  }
+
+  /* ── SECTION SHARED ── */
+  section {
+    padding: 100px 8vw;
+  }
+
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--blaze);
+    margin-bottom: 48px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    max-width: 60px;
+    height: 1px;
+    background: var(--blaze);
+    opacity: 0.4;
+  }
+
+  /* ── STORY ── */
+  .story {
+    background: var(--smoke);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .story::before {
+    content: '';
+    position: absolute;
+    bottom: -100px; left: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, #FF6B3510 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .story-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .story-heading {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(36px, 5vw, 68px);
+    line-height: 1;
+    letter-spacing: -2px;
+    color: var(--white);
+  }
+
+  .story-heading span { color: var(--blaze); }
+
+  .story-text {
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--ash);
+  }
+
+  .story-text p + p { margin-top: 16px; }
+
+  .story-text strong {
+    color: var(--cream);
+    font-weight: 600;
+  }
+
+  /* ── COLOUR PALETTE ── */
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0;
+    border-radius: 20px;
+    overflow: hidden;
+    height: 320px;
+  }
+
+  .swatch {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 20px 16px;
+    transition: flex 0.4s cubic-bezier(.4,0,.2,1);
+    cursor: default;
+    flex: 1;
+  }
+
+  .swatch:hover { flex: 2; }
+
+  .swatch-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .swatch-hex {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    opacity: 0.6;
+  }
+
+  .swatch-role {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.5;
+    margin-top: 4px;
+  }
+
+  /* ── TYPOGRAPHY ── */
+  .type-section { background: var(--cinder); }
+
+  .type-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+
+  .type-card {
+    background: var(--smoke);
+    border-radius: 16px;
+    padding: 40px;
+    border: 1px solid #3D201044;
+  }
+
+  .type-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--sun);
+    margin-bottom: 20px;
+  }
+
+  .type-display {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 48px;
+    line-height: 1;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+
+  .type-sample {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 15px;
+    color: var(--ash);
+    line-height: 1.7;
+  }
+
+  .type-mono-display {
+    font-family: 'Space Mono', monospace;
+    font-size: 22px;
+    color: var(--blaze);
+    margin-bottom: 12px;
+    letter-spacing: 2px;
+  }
+
+  /* ── TAGLINE SECTION ── */
+  .tagline-section {
+    background: var(--blaze);
+    text-align: center;
+    padding: 120px 8vw;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .tagline-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 30px,
+      rgba(0,0,0,0.04) 30px,
+      rgba(0,0,0,0.04) 31px
+    );
+  }
+
+  .big-tagline {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(40px, 7vw, 100px);
+    line-height: 1;
+    letter-spacing: -3px;
+    color: var(--cinder);
+    position: relative;
+    margin-bottom: 24px;
+  }
+
+  .tagline-sub {
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 4px;
+    color: var(--cinder);
+    opacity: 0.55;
+    text-transform: uppercase;
+  }
+
+  /* ── LOGO USAGE ── */
+  .logo-section { background: var(--smoke); }
+
+  .logo-variants {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .logo-card {
+    border-radius: 16px;
+    padding: 48px 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    min-height: 200px;
+    border: 1px solid #3D201044;
+  }
+
+  .logo-card-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    opacity: 0.4;
+    margin-top: 8px;
+  }
+
+  .logo-text-light {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 32px;
+    letter-spacing: -1px;
+    line-height: 1;
+    text-align: center;
+  }
+
+  .logo-text-light .l1 { color: var(--white); display: block; }
+  .logo-text-light .l2 { color: var(--blaze); display: block; }
+
+  .logo-text-dark .l1 { color: var(--cinder); display: block; }
+  .logo-text-dark .l2 { color: var(--blaze); display: block; }
+
+  .logo-text-mono .l1 { color: var(--white); display: block; opacity: 0.3; }
+  .logo-text-mono .l2 { color: var(--white); display: block; }
+
+  /* ── BRAND VALUES ── */
+  .values-section { background: var(--cinder); }
+
+  .values-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .value-card {
+    border: 1px solid #3D201055;
+    border-radius: 16px;
+    padding: 36px 28px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+
+  .value-card:hover { border-color: var(--blaze); }
+
+  .value-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 72px;
+    font-weight: 800;
+    color: #FF3D0008;
+    position: absolute;
+    top: -10px; right: 20px;
+    line-height: 1;
+  }
+
+  .value-icon { font-size: 28px; margin-bottom: 16px; }
+
+  .value-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    color: var(--white);
+    margin-bottom: 10px;
+  }
+
+  .value-desc {
+    font-size: 14px;
+    color: var(--ash);
+    line-height: 1.7;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--cinder);
+    border-top: 1px solid #3D201066;
+    padding: 48px 8vw;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 24px;
+    letter-spacing: -1px;
+  }
+
+  .footer-logo span { color: var(--blaze); }
+
+  .footer-meta {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--smoke);
+    text-transform: uppercase;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .story-grid,
+    .type-grid,
+    .values-grid,
+    .logo-variants { grid-template-columns: 1fr; }
+    .palette-grid { grid-template-columns: repeat(3, 1fr); height: auto; }
+    .swatch { height: 140px; flex: none; }
+    .swatch:hover { flex: none; }
+    .hero::after { display: none; }
+    footer { flex-direction: column; gap: 16px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <p class="hero-badge">✦ Pune Run Club · Est. 2025 ✦</p>
+  <h1 class="hero-logo">
+    <span class="nusti">Nusti</span>
+    <span class="palapal">Palapal</span>
+  </h1>
+  <p class="tagline">
+    <em>नुस्ती पळापळ.</em><br>
+    No plan. No pressure. No excuses.<br>Just run — the Pune way.
+  </p>
+  <span class="hero-pill">Brand Identity</span>
+  <span class="hero-city">Pune · Maharashtra · India</span>
+</section>
+
+<!-- ══ STORY ══ -->
+<section class="story">
+  <p class="section-label">01 · Our Story</p>
+  <div class="story-grid">
+    <div>
+      <h2 class="story-heading">Running is<br><span>serious fun.</span></h2>
+    </div>
+    <div class="story-text">
+      <p><strong>Nusti Palapal</strong> is Marathi for "just running around" — and not in any grand, heroic sense. It's the kind of running where you're laughing with friends at 6am, gasping up a Pune hill, and somehow loving every second of it.</p>
+      <p>We started this club because running felt too serious everywhere else. We wanted a crew — <strong>beginners, enthusiasts, early risers, weekend warriors</strong> — all brought together by one simple idea: lace up and go.</p>
+      <p>No timers. No pressure. <strong>Just palapal.</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TAGLINE ══ -->
+<section class="tagline-section">
+  <p class="big-tagline">बस. पळत राहा.</p>
+  <p class="tagline-sub">Official Tagline · "Just. Keep Running."</p>
+</section>
+
+<!-- ══ COLOUR PALETTE ══ -->
+<section style="background: var(--cinder);">
+  <p class="section-label">02 · Colour Palette</p>
+  <div class="palette-grid">
+    <div class="swatch" style="background:#FF3D00; color:#FFF3E0;">
+      <span class="swatch-name">Blaze</span>
+      <span class="swatch-hex">#FF3D00</span>
+      <span class="swatch-role">Primary</span>
+    </div>
+    <div class="swatch" style="background:#FF6B35; color:#FFF3E0;">
+      <span class="swatch-name">Ember</span>
+      <span class="swatch-hex">#FF6B35</span>
+      <span class="swatch-role">Secondary</span>
+    </div>
+    <div class="swatch" style="background:#FFB300; color:#1C0A00;">
+      <span class="swatch-name">Sun</span>
+      <span class="swatch-hex">#FFB300</span>
+      <span class="swatch-role">Accent</span>
+    </div>
+    <div class="swatch" style="background:#3D2010; color:#FFF3E0;">
+      <span class="swatch-name">Smoke</span>
+      <span class="swatch-hex">#3D2010</span>
+      <span class="swatch-role">Dark BG</span>
+    </div>
+    <div class="swatch" style="background:#1C0A00; color:#FFF3E0;">
+      <span class="swatch-name">Cinder</span>
+      <span class="swatch-hex">#1C0A00</span>
+      <span class="swatch-role">Base</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TYPOGRAPHY ══ -->
+<section class="type-section">
+  <p class="section-label">03 · Typography</p>
+  <div class="type-grid">
+    <div class="type-card">
+      <p class="type-label">Display · Syne 800</p>
+      <p class="type-display">Aa Bb Cc</p>
+      <p style="font-family:'Syne',sans-serif; font-weight:700; font-size:20px; color:var(--blaze); margin-bottom:10px;">Nusti Palapal Run Club</p>
+      <p class="type-sample">Used for headings, the logo, and all bold brand statements. Energetic, tight, unforgettable.</p>
+    </div>
+    <div class="type-card">
+      <p class="type-label">Body · Plus Jakarta Sans</p>
+      <p class="type-display" style="font-family:'Plus Jakarta Sans',sans-serif; font-size:40px;">Aa Bb Cc</p>
+      <p style="font-family:'Plus Jakarta Sans',sans-serif; font-size:16px; color:var(--cream); margin-bottom:10px;">The quick brown fox runs a 5K.</p>
+      <p class="type-sample">Friendly, modern, and readable. Perfect for descriptions, event details, and social content.</p>
+    </div>
+    <div class="type-card">
+      <p class="type-label">Labels · Space Mono</p>
+      <p class="type-mono-display">06:00 · PUNE</p>
+      <p class="type-sample">For dates, distances, pace, and metadata. Gives the brand a technical, runner's-log feel.</p>
+    </div>
+    <div class="type-card" style="background: var(--blaze); border-color: transparent;">
+      <p class="type-label" style="color: var(--cinder);">Logo Mark</p>
+      <div style="text-align:center; padding: 16px 0;">
+        <span style="font-family:'Syne',sans-serif; font-weight:800; font-size:44px; line-height:0.9; color:var(--cinder); display:block; letter-spacing:-2px;">NUSTI<br>PALAPAL</span>
+        <span style="font-family:'Space Mono',monospace; font-size:9px; letter-spacing:4px; color:var(--cinder); opacity:0.5; display:block; margin-top:10px; text-transform:uppercase;">Pune Run Club</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ LOGO VARIANTS ══ -->
+<section class="logo-section">
+  <p class="section-label">04 · Logo Variants</p>
+  <div class="logo-variants">
+    <div class="logo-card" style="background: var(--cinder);">
+      <div class="logo-text-light">
+        <span class="l1">NUSTI</span>
+        <span class="l2">PALAPAL</span>
+      </div>
+      <span style="font-family:'Space Mono',monospace; font-size:9px; letter-spacing:3px; color: var(--ash); opacity:0.6; text-transform:uppercase;">Pune Run Club</span>
+      <span class="logo-card-label">Dark Background</span>
+    </div>
+    <div class="logo-card" style="background: var(--cream);">
+      <div class="logo-text-dark" style="font-family:'Syne',sans-serif; font-weight:800; font-size:32px; letter-spacing:-1px; text-align:center; line-height:1;">
+        <span class="l1">NUSTI</span>
+        <span class="l2">PALAPAL</span>
+      </div>
+      <span style="font-family:'Space Mono',monospace; font-size:9px; letter-spacing:3px; color: var(--ash); text-transform:uppercase;">Pune Run Club</span>
+      <span class="logo-card-label" style="color:var(--ash);">Light Background</span>
+    </div>
+    <div class="logo-card" style="background: var(--blaze);">
+      <div style="font-family:'Syne',sans-serif; font-weight:800; font-size:32px; letter-spacing:-1px; text-align:center; line-height:1; color:var(--cinder);">
+        <span style="display:block;">NUSTI</span>
+        <span style="display:block;">PALAPAL</span>
+      </div>
+      <span style="font-family:'Space Mono',monospace; font-size:9px; letter-spacing:3px; color:var(--cinder); opacity:0.5; text-transform:uppercase;">Pune Run Club</span>
+      <span class="logo-card-label" style="color:var(--cinder);">Brand Colour</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══ BRAND VALUES ══ -->
+<section class="values-section">
+  <p class="section-label">05 · Brand Values</p>
+  <div class="values-grid">
+    <div class="value-card">
+      <span class="value-num">01</span>
+      <div class="value-icon">🤝</div>
+      <h3 class="value-title">Community First</h3>
+      <p class="value-desc">Every run is a reason to connect. We run together — beginners and veterans, slow and fast, 5K and trails. Everyone belongs.</p>
+    </div>
+    <div class="value-card">
+      <span class="value-num">02</span>
+      <div class="value-icon">😄</div>
+      <h3 class="value-title">Joyfully Casual</h3>
+      <p class="value-desc">No pressure. No judgement. Nusti palapal — just running for the fun of it. We celebrate showing up more than finishing fast.</p>
+    </div>
+    <div class="value-card">
+      <span class="value-num">03</span>
+      <div class="value-icon">🏙️</div>
+      <h3 class="value-title">Proudly Pune</h3>
+      <p class="value-desc">From Vetal Tekdi trails to SB Road mornings — we run through the city we love, in the language we speak, at a pace that feels like home.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-logo">Nusti<span>Palapal</span></div>
+  <div style="text-align:center;">
+    <p style="font-family:'Space Mono',monospace; font-size:11px; color:var(--ash); letter-spacing:2px;">बस. पळत राहा.</p>
+  </div>
+  <div class="footer-meta">Pune Run Club · 2025</div>
+</footer>
+
+</body>
+</html>
